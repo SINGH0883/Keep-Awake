@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keep Awake</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-row">
+        <span class="dot" id="statusDot"></span>
+        <h1>Keep Awake</h1>
+      </div>
+      <span class="subtitle" id="statusText">No Active Window</span>
+    </header>
+
+    <div class="card">
+      <label class="toggle-row" id="siteRow">
+        <div>
+          <div class="label-title">Keep This Window Active</div>
+          <div class="label-desc" id="siteHost">Loading...</div>
+        </div>
+        <input type="checkbox" id="siteToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="label-title">Active Site (Only 1 at a time)</div>
+      <form class="add-form" id="addSiteForm">
+        <input
+          type="text"
+          id="siteInput"
+          placeholder="e.g. meet.google.com"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="submit" id="addSiteBtn">Set</button>
+      </form>
+      <ul class="site-list" id="siteList"></ul>
+      <div class="empty-msg" id="emptyMsg">No site active</div>
+    </div>
+
+    <footer class="footer">
+      <span>Built by <strong class="author">Yuvi</strong></span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
