@@ -27,6 +27,28 @@ Built by **Yuvi**.
 
 ---
 
+## Working Flow
+
+```mermaid
+flowchart TD
+    A["User opens Popup on target tab"] --> B["Click 'Keep This Window Active' or 'Set' site"]
+    B --> C["popup.js saves activeHost & activeTabId in chrome.storage.local"]
+    C --> D["background.js enforces Single-Window Lock"]
+    D --> E["Sets autoDiscardable: false & chrome.power('system')"]
+    D --> F["Sends STATE_UPDATE to content-bridge.js"]
+    F --> G["Dispatches __ka_state_sync__ event to content-main.js (MAIN world)"]
+    G --> H["Overrides hidden, visibilityState, hasFocus & rAF fallback"]
+    G --> I["Blocks visibilitychange, freeze, blur, focusout & mouseleave"]
+    G --> J["Starts 20s pointermove + mousemove anti-idle pulse"]
+    H --> K["Tab stays Active even when switching tabs or OS windows"]
+```
+
+1. **Activate & Lock**: Enabling **Keep This Window Active** saves `activeHost` and `activeTabId` in `chrome.storage.local`, locking only that single tab/window.
+2. **Background Enforcement**: `background.js` prevents Chrome from discarding the tab (`autoDiscardable: false`), keeps the OS awake (`chrome.power`), and notifies the tab's content script.
+3. **Page-Level Protection**: `content-main.js` (running at `document_start` in `MAIN` world) overrides visibility/focus APIs, blocks leave/blur/freeze events, runs a background `requestAnimationFrame` fallback, and sends a periodic anti-idle pulse until you explicitly turn it off.
+
+---
+
 ## Installation (Chrome / Edge)
 
 1. Open `chrome://extensions` (or `edge://extensions`).
